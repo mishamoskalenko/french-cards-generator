@@ -67,6 +67,10 @@ Open http://localhost:3000 in your browser.
   - Body: `{ count: number, theme: string, language: "English|Українська|Deutsch|Español", storage: string[] }`
   - Behavior: Uses selected provider (from `LLM_PROVIDER`) to generate words; excludes items from `storage` (up to 200) to avoid duplicates
   - Response: JSON array like `[{ "french": "bonjour", "translated": "hello" }]`
+- `GET` / `HEAD /api/keepalive`
+  - Executes a lightweight `HEAD` query against the Supabase `cards` table (`head: true`, no user rows returned) to register PostgreSQL activity and prevent Supabase Free Tier auto-pausing after 7 days of inactivity
+  - Triggered daily at 09:00 UTC via `vercel.json` (Vercel Cron). Optionally set `CRON_SECRET` in Vercel environment variables to require `Authorization: Bearer <CRON_SECRET>`
+  - Optional backup workflow in `.github/workflows/supabase-keepalive.yml` (configure `KEEPALIVE_URL` or `SUPABASE_URL` + `SUPABASE_ANON_KEY` in GitHub Secrets if deploying outside Vercel)
 
 ---
 

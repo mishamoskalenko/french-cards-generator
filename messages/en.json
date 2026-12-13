@@ -37,5 +37,13 @@
     "uk": "Українська",
     "fr": "Français"
   },
+  "a11y": {
+    "pronounce": "Pronounce {word}",
+    "markLearned": "Mark {word} as learned",
+    "unmarkLearned": "Remove {word} from learned",
+    "flipCard": "Flip card: {word}",
+    "headerNav": "Header",
+    "cancelReset": "Cancel"
+  },
   "IOS18Alert": "On iOS 18, French text may be spoken with an English accent. Download a French voice in Settings > Accessibility > Spoken Content > Voices > French to fix it."
 }

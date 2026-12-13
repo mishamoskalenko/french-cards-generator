@@ -1,127 +1,356 @@
 .flipCard {
   position: relative;
-  width: 300px;
-  height: 220px;
-  perspective: 1000px;
-  -webkit-perspective: 1000px;
-  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 600;
-  color: #1a1a1a;
-  font-size: 28px;
+  width: 100%;
+  min-height: 232px;
+  perspective: 1100px;
+  -webkit-perspective: 1100px;
+  border-radius: var(--radius-card);
   user-select: none;
   -webkit-user-select: none;
-  cursor: pointer;
 }
 
 .flipCardInner {
   position: relative;
   width: 100%;
-  height: 100%;
-  text-align: center;
-  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  -webkit-transition: -webkit-transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  min-height: 232px;
+  display: grid;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  border-radius: 24px;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-.flipCardFront,
-.flipCardBack {
-  -webkit-backface-visibility: hidden;
-  -moz-backface-visibility: hidden;
+.flipCardInner.flipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  position: relative;
+  min-height: 232px;
+  width: 100%;
+  border-radius: var(--radius-card);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   backface-visibility: hidden;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  transition:
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.frontFace {
+  transform: rotateY(0deg);
+}
+
+.backFace {
+  transform: rotateY(180deg);
+}
+
+.activeFace {
+  pointer-events: auto;
+}
+
+.inactiveFace,
+.inactiveFace .flipOverlay,
+.inactiveFace .iconButton {
+  pointer-events: none;
+}
+
+/* Front / French Bristol Index Card */
+.frenchFace {
+  background-color: var(--surface-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    rgba(30, 64, 175, 0.045) 31px 32px
+  );
+  background-position: 0 22px;
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-primary);
+}
+
+.frenchFace::before {
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 28px;
-  border-radius: 24px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-  padding: 24px;
-  text-align: center;
-  line-height: 1.4;
+  right: 0;
+  height: 3px;
+  background-color: var(--cobalt);
+  transition: background-color 220ms ease;
 }
 
-.flipCardFront {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-  z-index: 2;
-  transform: rotateX(0deg);
-  -webkit-transform: rotateX(0deg);
+.frenchFace.learned {
+  border-color: var(--sage-border);
+  background-color: #F5FBF8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    rgba(21, 115, 78, 0.055) 31px 32px
+  );
 }
 
-.flipCardBack {
-  transform: rotateX(180deg);
-  -webkit-transform: rotateX(180deg);
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  color: white;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+.frenchFace.learned::before {
+  background-color: var(--sage);
+}
+
+/* Back / Translation Parisian Cobalt-Navy Face */
+.translationFace {
+  background-color: var(--cobalt-deep);
+  background-image: linear-gradient(168deg, #172E68 0%, var(--cobalt-deep) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  color: #F8FAFC;
+}
+
+.translationFace::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.16);
+  transition: background-color 220ms ease;
+}
+
+.translationFace.translationLearned::before {
+  background-color: var(--sage-border);
+}
+
+@media (hover: hover) {
+  .flipCard:hover .frenchFace {
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--border-strong);
+  }
+
+  .flipCard:hover .frenchFace.learned {
+    border-color: var(--sage);
+  }
+
+  .flipCard:hover .translationFace {
+    box-shadow:
+      var(--shadow-card-hover),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+
+  .flipCard:hover .flipCue {
+    color: var(--ink-secondary);
+    opacity: 0.95;
+  }
+
+  .flipCard:hover .flipCueDark {
+    color: rgba(248, 250, 252, 0.8);
+  }
+}
+
+.flipOverlay {
+  position: absolute;
+  inset: 0;
   z-index: 1;
-}
-
-.reversedCardFront{
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-}
-
-.reversedCardBack{
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-.learned{
-  background: linear-gradient(135deg, #bcff4fb9 0%, #3ea502 100%);
-}
-
-.learnedText{
-  position: absolute;
-  right: 15px;
-  bottom: 15px;
-  color: #667eea;
-  text-decoration: none;
-  padding: 10px;
-  border: none;
-  border-radius: 50%;
-  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-card);
   cursor: pointer;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  background: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.flipCardInner.flipped {
-  transform: rotateX(180deg);
-  -webkit-transform: rotateX(180deg);
+.frenchFace .flipOverlay:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: -3px;
 }
 
-.sound {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  border: none;
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
+.translationFace .flipOverlay:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: -3px;
+}
+
+.topBar {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 40px;
+}
+
+.topBarSpacer {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  min-height: 40px;
+}
+
+.wordArea {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;;
-  font-size: 14px;
-  font-weight: 600;
-  color: white;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  background: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  z-index: 3;
+  padding: 10px 8px;
+  text-align: center;
 }
 
+.frenchWord {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.translationWord {
+  font-family: var(--font-sans);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #F8FAFC;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.bottomBar {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+}
+
+.flipCue,
+.flipCueDark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  transition:
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.flipCue {
+  color: var(--ink-muted);
+  opacity: 0.65;
+}
+
+.flipCueDark {
+  color: rgba(248, 250, 252, 0.5);
+}
+
+.iconButton {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid var(--border-hairline);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--ink-secondary);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 120ms ease;
+}
+
+.iconButton:active {
+  transform: scale(0.95);
+}
+
+.soundButton:hover {
+  background-color: var(--cobalt-soft);
+  border-color: rgba(30, 64, 175, 0.35);
+  color: var(--cobalt);
+}
+
+.soundButton.speaking {
+  background-color: var(--cobalt-soft);
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+}
+
+.learnedButton {
+  border-color: var(--border-strong);
+  color: var(--ink-muted);
+}
+
+.learnedButton:hover {
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+  color: var(--sage);
+}
+
+.learnedButtonActive {
+  background-color: var(--sage);
+  border-color: var(--sage);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(21, 115, 78, 0.24);
+}
+
+.learnedButtonActive:hover {
+  background-color: #115E40;
+  border-color: #115E40;
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipCardInner {
+    transition: none;
+    transform-style: flat;
+    -webkit-transform-style: flat;
+  }
+
+  .flipCardInner.flipped {
+    transform: none;
+  }
+
+  .frontFace,
+  .backFace {
+    transform: none;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition:
+      opacity 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .activeFace {
+    opacity: 1;
+    z-index: 2;
+  }
+
+  .inactiveFace {
+    opacity: 0;
+    z-index: 1;
+  }
+
+  .iconButton:active {
+    transform: none;
+  }
+}

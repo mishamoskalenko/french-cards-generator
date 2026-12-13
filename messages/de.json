@@ -37,5 +37,13 @@
     "uk": "Українська",
     "fr": "Français"
   },
+  "a11y": {
+    "pronounce": "{word} aussprechen",
+    "markLearned": "{word} als gelernt markieren",
+    "unmarkLearned": "{word} aus gelernten entfernen",
+    "flipCard": "Karte umdrehen: {word}",
+    "headerNav": "Kopfzeile",
+    "cancelReset": "Abbrechen"
+  },
   "IOS18Alert": "Unter iOS 18 kann französischer Text mit englischem Akzent vorgelesen werden. Lade unter Einstellungen > Bedienungshilfen > Gesprochener Inhalt > Stimmen > Französisch eine französische Stimme herunter, um das zu beheben."
 }

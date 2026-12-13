@@ -1,48 +1,54 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Literata, Manrope } from "next/font/google";
 import "../globals.css";
 import { Providers } from "../../store/Providers";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import Script from "next/script";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const literata = Literata({
+  variable: "--font-literata",
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "French Cards Generator",
+  title: "French Cards",
+  description:
+    "Create tactile French vocabulary flashcards on any topic with native pronunciation and saved progress.",
 };
 
 export default async function RootLayout({
   children,
-  params
+  params,
 }: Readonly<{
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }>) {
-
   const { locale } = await params;
   const messages = await getMessages();
 
   return (
-    <Providers>
-      <NextIntlClientProvider messages={messages}>
-        <html lang={locale}>
-          <body className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang={locale}
+      className={`${literata.variable} ${manrope.variable}`}
+    >
+      <body>
+        <Providers>
+          <NextIntlClientProvider messages={messages}>
             {children}
-            <Script src="https://accounts.google.com/gsi/client" async></Script>
-            <Analytics />
-          </body>
-        </html>
-      </NextIntlClientProvider>
-    </Providers >
+          </NextIntlClientProvider>
+        </Providers>
+        <Script src="https://accounts.google.com/gsi/client" async />
+        <Analytics />
+      </body>
+    </html>
   );
 }

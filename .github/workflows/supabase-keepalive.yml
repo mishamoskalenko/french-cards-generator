@@ -1,0 +1,37 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Runs every 3 days at 09:15 UTC as an optional backup to Vercel Cron
+    - cron: "15 9 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping app keep-alive or Supabase REST API
+        env:
+          KEEPALIVE_URL: ${{ secrets.KEEPALIVE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$KEEPALIVE_URL" ]; then
+            echo "Pinging KEEPALIVE_URL..."
+            if [ -n "$CRON_SECRET" ]; then
+              curl -fsS -H "Authorization: Bearer $CRON_SECRET" "$KEEPALIVE_URL"
+            else
+              curl -fsS "$KEEPALIVE_URL"
+            fi
+            echo ""
+          elif [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            echo "Pinging Supabase REST endpoint directly..."
+            curl -fsS --head \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              "${SUPABASE_URL%/}/rest/v1/cards?select=french_word&limit=1"
+            echo "Supabase responded with 2xx."
+          else
+            echo "Skipping: neither KEEPALIVE_URL nor SUPABASE_URL/SUPABASE_ANON_KEY secrets are set (Vercel Cron handles /api/keepalive automatically)."
+          fi

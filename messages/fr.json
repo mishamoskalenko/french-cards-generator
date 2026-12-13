@@ -37,5 +37,13 @@
     "uk": "Українська",
     "fr": "Français"
   },
+  "a11y": {
+    "pronounce": "Prononcer {word}",
+    "markLearned": "Marquer {word} comme appris",
+    "unmarkLearned": "Retirer {word} des mots appris",
+    "flipCard": "Retourner la carte : {word}",
+    "headerNav": "En-tête",
+    "cancelReset": "Annuler"
+  },
   "IOS18Alert": "Sur iOS 18, le texte français peut être prononcé avec un accent anglais. Téléchargez une voix française dans Réglages > Accessibilité > Contenu énoncé > Voix > Français pour corriger cela."
 }
